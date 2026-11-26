@@ -1,7 +1,16 @@
 User-agent: *
 Disallow: /admin/
+Disallow: /crm/
+Disallow: /studio/
+Disallow: /hubag/
+Disallow: /agent/
+Disallow: /embed/
 Disallow: /tim-kiem/
 Disallow: /so-sanh-can/
+Disallow: /du-an/demo-*
+Disallow: /du-an/ttgenesis2/
+Disallow: /ttgenesis2/
+Disallow: /*-staging*
 Disallow: /*?s=*
 Disallow: /*?q=*
 
