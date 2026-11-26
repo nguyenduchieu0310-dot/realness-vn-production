@@ -7905,7 +7905,13 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
         <div class="bg item-video video-background">
             <div class="rf-hero-top-frame">
                 <div class="rf-hero-top-fade" aria-hidden="true"></div>
-                <img src="/assets/the-prive/song-tinh-hoa-hero.jpg?v=4" alt="The Privé - Sống tinh hoa xứng tầm vị thế" class="rf-hero-top-image w-100 d-block" decoding="async" fetchpriority="high">
+                <video id="rf-hero-top-video" class="rf-hero-top-video w-100 d-block" playsinline webkit-playsinline autoplay muted loop preload="auto" poster="/assets/the-prive/song-tinh-hoa-hero.jpg?v=4">
+                    <source src="/assets/the-prive/vid-the-prive-14-11.mp4?v=1" type="video/mp4">
+                </video>
+                <button type="button" id="rf-hero-sound-btn" class="rf-hero-sound-btn is-muted" aria-label="Bật/tắt âm thanh video">
+                    <svg class="icon-muted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                    <svg class="icon-unmuted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
                 <svg class="rf-hero-bottom-curve" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="rfHeroArcInner" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -7953,11 +7959,39 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
             </div>
             <script type="text/javascript">
                 jQuery(document).ready(function(){
+                    var heroVid = document.getElementById('rf-hero-top-video');
+                    var soundBtn = document.getElementById('rf-hero-sound-btn');
                     if (window.location.protocol === 'file:') {
-                        $('.overview-inserted-banner img, .section-introduction img, .rf-hero-top-image').each(function() {
+                        $('.overview-inserted-banner img, .section-introduction img').each(function() {
                             var s = $(this).attr('src');
                             if (s && s.indexOf('/assets/') === 0) $(this).attr('src', s.slice(1));
                         });
+                        if (heroVid) {
+                            var pAttr = heroVid.getAttribute('poster');
+                            if (pAttr && pAttr.indexOf('/assets/') === 0) heroVid.setAttribute('poster', pAttr.slice(1));
+                            var srcEl = heroVid.querySelector('source');
+                            if (srcEl && srcEl.getAttribute('src') && srcEl.getAttribute('src').indexOf('/assets/') === 0) {
+                                srcEl.setAttribute('src', srcEl.getAttribute('src').slice(1));
+                                heroVid.load();
+                            }
+                        }
+                    }
+                    if (heroVid) {
+                        heroVid.muted = true;
+                        var p = heroVid.play();
+                        if (p && typeof p.catch === 'function') p.catch(function(){});
+                        if (soundBtn) {
+                            soundBtn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                heroVid.muted = !heroVid.muted;
+                                if (heroVid.paused) {
+                                    var rp = heroVid.play();
+                                    if (rp && typeof rp.catch === 'function') rp.catch(function(){});
+                                }
+                                soundBtn.classList.toggle('is-muted', heroVid.muted);
+                            });
+                        }
                     }
                 });
             </script>
@@ -8116,7 +8150,7 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
     </div>
     </div>
     <div class="overview-inserted-banner" style="line-height:0;font-size:0;background:#031b35;">
-        <img src="/assets/the-prive/location-intro-banner.jpg?v=3" alt="The Privé - Nơi Yêu Thương Hóa Thành Những Khoảnh Khắc" class="img-fluid w-100 d-block" style="max-width:900px;margin:0 auto;" loading="lazy" decoding="async">
+        <img src="/assets/the-prive/location-intro-banner.jpg?v=4" alt="The Privé - Nơi Yêu Thương Hóa Thành Những Khoảnh Khắc" class="img-fluid w-100 d-block" style="max-width:900px;margin:0 auto;" loading="lazy" decoding="async">
     </div>
     </div>
 </section>
@@ -9554,29 +9588,22 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
         tabs: [
           {
             label: "CĂN 1 PHÒNG NGỦ",
-            // Nếu mảng images có >= 2 ảnh, Engine tự động biến thành Slider vuốt ngang có mũi tên + chấm tròn
             images: [
-              "/assets/the-prive/floorplans/layout-1pn-1.jpg",
-              "/assets/the-prive/floorplans/layout-1pn-2.jpg"
+              "/assets/the-prive/floorplans/layout-1pn-new.jpg?v=1"
             ]
           },
           {
             label: "CĂN 2 PHÒNG NGỦ",
+            stack: true,
             images: [
-              "/assets/the-prive/floorplans/layout-2pn-1.jpg",
-              "/assets/the-prive/floorplans/layout-2pn-2.jpg",
-              "/assets/the-prive/floorplans/layout-2pn-3.jpg",
-              "/assets/the-prive/floorplans/layout-2pn-4.jpg",
-              "/assets/the-prive/floorplans/layout-2pn-5.jpg",
-              "/assets/the-prive/floorplans/layout-2pn-6.jpg"
+              "/assets/the-prive/floorplans/layout-2pn-new-1.jpg?v=1",
+              "/assets/the-prive/floorplans/layout-2pn-new-2.jpg?v=1"
             ]
           },
           {
             label: "CĂN 3 PHÒNG NGỦ",
             images: [
-              "/assets/the-prive/floorplans/layout-3pn-1.jpg",
-              "/assets/the-prive/floorplans/layout-3pn-2.jpg",
-              "/assets/the-prive/floorplans/layout-3pn-3.jpg"
+              "/assets/the-prive/floorplans/layout-3pn-new.jpg?v=1"
             ]
           },
           {
@@ -9643,9 +9670,11 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
         var imgs = tabs[p].images || [];
         html += '<div class="rf-fp-panel' + (isFirstTab ? " is-active" : "") + '" role="tabpanel" data-fp-panel="' + p + '">';
 
-        if (imgs.length === 1) {
-          var imgAttr = isFirstTab ? 'src="' + imgs[0] + '"' : 'src="' + PLACEHOLDER_SVG + '" data-lazy-src="' + imgs[0] + '"';
-          html += '<img loading="lazy" decoding="async" class="rf-fp-single-img" ' + imgAttr + ' alt="' + tabs[p].label + '" data-fp-zoom="' + imgs[0] + '" />';
+        if (imgs.length === 1 || tabs[p].stack) {
+          for (var st = 0; st < imgs.length; st++) {
+            var imgAttr = isFirstTab ? 'src="' + imgs[st] + '"' : 'src="' + PLACEHOLDER_SVG + '" data-lazy-src="' + imgs[st] + '"';
+            html += '<img loading="lazy" decoding="async" class="rf-fp-single-img"' + (st > 0 ? ' style="margin-top:12px;"' : '') + ' ' + imgAttr + ' alt="' + tabs[p].label + (imgs.length > 1 ? ' - ' + (st + 1) : '') + '" data-fp-zoom="' + imgs[st] + '" />';
+          }
         } else if (imgs.length > 1) {
           html += '<div class="rf-fp-slider" data-fp-slider><div class="rf-fp-track">';
           for (var s = 0; s < imgs.length; s++) {
@@ -9768,7 +9797,7 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
   </div>
 </section>
 
-<section id="gallery" class=" animatedParent animateOnce fp-auto-height-responsive section-cover section-gallery section-album section-with-nav d-bg dark" data-anchor="thu-vien" data-title="Thư viện"><div class="bg"></div><div class="rf-gallery-section-scroll scrollable-content"><div class="section-padding div_zindex"><div class="container-fluid"><h2 class="section-title font-2 line-0 text-center animated fadeInUp goShort animated go"><strong>Hình ảnh kiến trúc 3D</strong></h2></div><div class="rf-arch-3d-stack"><img src="/assets/the-prive/kien-truc-3d-1.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 1" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-2.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 2" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-3.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 3" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-4.png?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 4" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-5.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 5" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-6.png?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 6" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-7.png?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 7" class="img-fluid w-100 d-block" loading="lazy" decoding="async"></div><div id="rf-can-ho-mau-drawer" class="rf-can-ho-mau-drawer" aria-hidden="true"><div class="rf-can-ho-mau-topbar"><button type="button" class="rf-can-ho-mau-close" data-close-can-ho-mau="true" aria-label="Đóng Căn hộ mẫu">&times; Đóng</button></div><div class="container-fluid"><h2 class="section-title font-2 line-0 text-center animated fadeInUp goShort animated go"><br><strong>Căn hộ mẫu</strong></h2></div><div class="p-left"><div class="tab-content" id="gallery-pills-tabContent"><div class="tab-pane fade show active" id="pills-1748600448583" role="tabpanel" aria-labelledby="pills-1748600448583-tab"><div class="section-slide items animated fadeInUp goShort animated go"><div class="swiper gallery-slide overflow-hide  " data-swiper-autoplay="2000"><div class="swiper-wrapper ">
+<section id="gallery" class=" animatedParent animateOnce fp-auto-height-responsive section-cover section-gallery section-album section-with-nav d-bg dark" data-anchor="thu-vien" data-title="Thư viện"><div class="bg"></div><div class="rf-gallery-section-scroll scrollable-content"><div class="section-padding div_zindex"><div class="container-fluid"><h2 class="section-title font-2 line-0 text-center animated fadeInUp goShort animated go"><strong>Hình ảnh kiến trúc 3D</strong></h2></div><div class="rf-arch-3d-stack"><img src="/assets/the-prive/kien-truc-3d-1.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 1" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-2.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 2" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-3.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 3" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-4.png?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 4" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-5.jpg?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 5" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-6.png?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 6" class="img-fluid w-100 d-block" loading="lazy" decoding="async"><img src="/assets/the-prive/kien-truc-3d-7.png?v=1" alt="Hình ảnh kiến trúc 3D - The Privé 7" class="img-fluid w-100 d-block" loading="lazy" decoding="async"></div><div class="container-fluid rf-pricing-policy-wrap" style="margin-top: 28px;"><h2 class="section-title font-2 line-0 text-center animated fadeInUp goShort animated go" style="margin-bottom: 0;"><strong>Giá Bán và Chính Sách Bán Hàng</strong></h2></div><div id="rf-can-ho-mau-drawer" class="rf-can-ho-mau-drawer" aria-hidden="true"><div class="rf-can-ho-mau-topbar"><button type="button" class="rf-can-ho-mau-close" data-close-can-ho-mau="true" aria-label="Đóng Căn hộ mẫu">&times; Đóng</button></div><div class="container-fluid"><h2 class="section-title font-2 line-0 text-center animated fadeInUp goShort animated go"><br><strong>Căn hộ mẫu</strong></h2></div><div class="p-left"><div class="tab-content" id="gallery-pills-tabContent"><div class="tab-pane fade show active" id="pills-1748600448583" role="tabpanel" aria-labelledby="pills-1748600448583-tab"><div class="section-slide items animated fadeInUp goShort animated go"><div class="swiper gallery-slide overflow-hide  " data-swiper-autoplay="2000"><div class="swiper-wrapper ">
 <a href="/du-an/the-prive/wp/wp-content/uploads/2025/05/4.jpeg" data-fancybox="gallery-slide-" class="d-inline-block swiper-slide cover " data-caption="Tổng quan dự án"><div class="item item-album"><div class="item-thumb fit-ratio animation">
 <img src="/du-an/the-prive/wp/wp-content/uploads/2025/05/4.jpeg" alt="Tổng quan dự án" title="Tổng quan dự án" width="1430" height="804" data-ll-status="loaded" class="entered litespeed-loaded"></div></div>
 </a>
@@ -9954,16 +9983,7 @@ body > div.fixed-btn.fixed-action-btn.bottom.left.b-static.d-flex.d-lg-none.show
 <section id="documents" class=" animatedParent animateOnce  fp-auto-height-responsive fp-noscroll section-cover section-gallery section-document d-bg dark" data-anchor="tai-lieu" data-title="Tài liệu"><div class="bg"></div><div class="section-padding  animated fadeInUp go div_zindex"><div class="container"><h2 class="section-title font-2 line-0 text-center animated fadeInUp goShort animated go">
 <strong>Tài liệu dự án</strong></h2><div class="section-slide  items"><div class="swiper document-slide overflow-hide d-bg-ani  " data-swiper-autoplay="2000"><div class="swiper-wrapper "><div class="swiper-slide">
 <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#formModal" class="item item-document d-block"><div class="item-thumb-wrapper"><div class="item-thumb fit-ratio animation">
-<img src="/du-an/the-prive/wp/wp-content/uploads/2025/08/tai-lieu.jpg" alt="Thông báo bổ sung PTTT phase 1 + 2" title="Thông báo bổ sung PTTT phase 1 + 2" width="760" height="450"><div class="icon"><span><strong>Thông báo bổ sung PTTT phase 1 + 2</strong>Download</span></div></div></div><h3 class="title">Thông báo bổ sung PTTT phase 1 + 2</h3>
-</a></div><div class="swiper-slide">
-<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#formModal" class="item item-document d-block"><div class="item-thumb-wrapper"><div class="item-thumb fit-ratio animation">
 <img src="/du-an/the-prive/wp/wp-content/uploads/2025/08/tai-lieu.jpg" alt="Chính sách ưu đãi dành cho khách hàng Dự án The Privé" title="Chính sách ưu đãi dành cho khách hàng Dự án The Privé" width="760" height="450"><div class="icon"><span><strong>Chính sách ưu đãi dành cho khách hàng Dự án The Privé</strong>Download</span></div></div></div><h3 class="title">Chính sách ưu đãi dành cho khách hàng Dự án The Privé</h3>
-</a></div><div class="swiper-slide">
-<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#formModal" class="item item-document d-block"><div class="item-thumb-wrapper"><div class="item-thumb fit-ratio animation">
-<img src="/du-an/the-prive/wp/wp-content/uploads/2025/05/tai-lieu.jpg" alt="Các PTTT áp dụng cho dự án chung cư cao tầng CC1, CC5 (The Privé)" title="Các PTTT áp dụng cho dự án chung cư cao tầng CC1, CC5 (The Privé)" width="760" height="450"><div class="icon"><span><strong>Các PTTT áp dụng cho dự án chung cư cao tầng CC1, CC5 (The Privé)</strong>Download</span></div></div></div><h3 class="title">Các PTTT áp dụng cho dự án chung cư cao tầng CC1, CC5 (The Privé)</h3>
-</a></div><div class="swiper-slide">
-<a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#formModal" class="item item-document d-block"><div class="item-thumb-wrapper"><div class="item-thumb fit-ratio animation">
-<img src="/du-an/the-prive/wp/wp-content/uploads/2025/05/tai-lieu.jpg" alt="LEAFLET DỰ ÁN" title="LEAFLET DỰ ÁN" width="760" height="450"><div class="icon"><span><strong>LEAFLET DỰ ÁN</strong>Download</span></div></div></div><h3 class="title">LEAFLET DỰ ÁN</h3>
 </a></div><div class="swiper-slide">
 <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#formModal" class="item item-document d-block"><div class="item-thumb-wrapper"><div class="item-thumb fit-ratio animation">
 <img src="/du-an/the-prive/wp/wp-content/uploads/2025/05/tai-lieu.jpg" alt="CHÍNH SÁCH VAY NGÂN HÀNG" title="CHÍNH SÁCH VAY NGÂN HÀNG" width="760" height="450"><div class="icon"><span><strong>CHÍNH SÁCH VAY NGÂN HÀNG</strong>Download</span></div></div></div><h3 class="title">CHÍNH SÁCH VAY NGÂN HÀNG</h3>
@@ -13503,7 +13523,7 @@ font-size: 1.085714285714286em!important;
   .section-home-slide.with-video .video-background .rf-hero-top-frame {
     position: relative;
     width: 100%;
-    max-width: 900px;
+    max-width: 500px;
     margin: 0 auto;
     overflow: hidden;
     background: #031b35;
@@ -13518,11 +13538,45 @@ font-size: 1.085714285714286em!important;
     pointer-events: none;
     z-index: 2;
   }
-  .section-home-slide.with-video .video-background .rf-hero-top-image {
+  .section-home-slide.with-video .video-background .rf-hero-top-image,
+  .section-home-slide.with-video .video-background .rf-hero-top-video {
     width: 100%;
     height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
     display: block;
     margin: 0 auto;
+    background: #031b35;
+  }
+  .section-home-slide.with-video .video-background .rf-hero-sound-btn {
+    position: absolute;
+    right: 14px;
+    bottom: clamp(54px, 13vw, 94px);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 201, 139, 0.55);
+    background: rgba(3, 27, 53, 0.62);
+    backdrop-filter: blur(6px);
+    color: #ffe7c2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 4;
+    padding: 0;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .section-home-slide.with-video .video-background .rf-hero-sound-btn:hover {
+    background: rgba(235, 148, 108, 0.85);
+    border-color: #ffe7c2;
+    color: #ffffff;
+  }
+  .section-home-slide.with-video .video-background .rf-hero-sound-btn.is-muted .icon-unmuted {
+    display: none;
+  }
+  .section-home-slide.with-video .video-background .rf-hero-sound-btn:not(.is-muted) .icon-muted {
+    display: none;
   }
   .section-home-slide.with-video .video-background .rf-hero-bottom-curve {
     position: absolute;
