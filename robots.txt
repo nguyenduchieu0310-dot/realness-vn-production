@@ -15,3 +15,5 @@ Disallow: /*?s=*
 Disallow: /*?q=*
 
 Sitemap: https://realness.vn/sitemap.xml
+Sitemap: https://realness.vn/sitemaps/public.xml
+Sitemap: https://realness.vn/sitemaps/news-sitemap.xml
